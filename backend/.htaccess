@@ -1,0 +1,9 @@
+# Never compress test traffic, it would distort the results.
+<IfModule mod_deflate.c>
+    SetEnv no-gzip 1
+</IfModule>
+<IfModule mod_php.c>
+    php_value post_max_size 64M
+    php_value output_buffering Off
+    php_flag zlib.output_compression Off
+</IfModule>
